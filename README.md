@@ -2,7 +2,7 @@
 
 Asks for words, fills them into the placeholders of `story.txt` and prints the story.
 
-**More:** https://portfolio-zeta-flame-50.vercel.app/notebooks
+**More:** https://m-abdullah-ab.vercel.app/notebooks
 
 ## Run it
 
