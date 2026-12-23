@@ -1,28 +1,42 @@
-with open("story.txt", "r") as f:
-    story = f.read()
-
-words = set()
-start_of_word = -1
+from pathlib import Path
 
 target_start = "<"
 target_end = ">"
 
-for i, char in enumerate(story):
-    if char == target_start:
-        start_of_word = i
 
-    if char == target_end and start_of_word != -1:
-        word = story[start_of_word:i + 1]
-        words.add(word)
-        start_of_word = -1
+def find_words(story):
+    words = {}  # a dict keeps the order of the story
+    start_of_word = -1
 
-answers = {}
+    for i, char in enumerate(story):
+        if char == target_start:
+            start_of_word = i
 
-for word in words:
-    answer = input("Enter the word for " + word + ": ")
-    answers[word] = answer
+        if char == target_end and start_of_word != -1:
+            word = story[start_of_word:i + 1]
+            words[word] = None
+            start_of_word = -1
 
-for word in words:
-    story = story.replace(word, answers[word])
+    return list(words)
 
-print(story)
+
+def fill(story, answers):
+    for word, answer in answers.items():
+        story = story.replace(word, answer)
+    return story
+
+
+def main():
+    story = Path(__file__).with_name("story.txt").read_text()
+
+    answers = {}
+
+    for word in find_words(story):
+        answer = input("Enter the word for " + word + ": ")
+        answers[word] = answer
+
+    print(fill(story, answers))
+
+
+if __name__ == "__main__":
+    main()

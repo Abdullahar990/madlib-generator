@@ -10,8 +10,18 @@ Asks for words, fills them into the placeholders of `story.txt` and prints the s
 python main.py
 ```
 
-Run it from this folder, because it opens `story.txt` by its relative path.
+It reads `story.txt` from the folder of `main.py`.
+
+## Tests
+
+```sh
+pip install pytest
+pytest
+```
+
+Tested: finding and replacing placeholders, and a full run with typed answers.
 
 ## Limits
 
 - One story. Edit `story.txt` to change it.
+- A placeholder that appears several times, such as `<adjective>`, gets the same word each time.
